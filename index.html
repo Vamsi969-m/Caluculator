@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Premium Calculator | Modern Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Poppins', sans-serif;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* animated gradient background effect */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.25), transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -150px;
+            animation: drift 18s infinite alternate;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.2), transparent 70%);
+            border-radius: 50%;
+            bottom: -180px;
+            left: -120px;
+            animation: drift 22s infinite alternate-reverse;
+            z-index: 0;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 30px) scale(1.1); }
+        }
+
+        /* calculator card - glassmorphism */
+        .calculator-container {
+            position: relative;
+            z-index: 10;
+            background: rgba(18, 24, 40, 0.75);
+            backdrop-filter: blur(18px);
+            border-radius: 56px;
+            padding: 28px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            width: 100%;
+            max-width: 520px;
+            transition: all 0.3s ease;
+        }
+
+        /* display area styling */
+        .display-section {
+            background: rgba(8, 12, 24, 0.7);
+            border-radius: 36px;
+            padding: 24px 26px;
+            margin-bottom: 30px;
+            box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        #display {
+            width: 100%;
+            background: transparent;
+            border: none;
+            font-size: 3.2rem;
+            font-weight: 600;
+            text-align: right;
+            color: #f1f5f9;
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            letter-spacing: 2px;
+            outline: none;
+            padding: 0;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .display-hint {
+            text-align: right;
+            font-size: 0.75rem;
+            color: #8d9db0;
+            margin-top: 12px;
+            font-family: monospace;
+            border-top: 1px dashed rgba(255, 255, 255, 0.12);
+            padding-top: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        /* button grid */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        /* button base style */
+        .calc-btn {
+            background: rgba(30, 36, 56, 0.85);
+            border: none;
+            padding: 18px 0;
+            font-size: 1.7rem;
+            font-weight: 600;
+            border-radius: 32px;
+            color: #eef3ff;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            font-family: inherit;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calc-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        /* number buttons special */
+        .btn-number {
+            background: linear-gradient(145deg, #262e48, #1b213a);
+            color: white;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* operator buttons */
+        .btn-operator {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            font-size: 1.9rem;
+            font-weight: bold;
+            box-shadow: 0 6px 0 #b45309;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+        }
+
+        /* clear button */
+        .btn-clear {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #fff5f0;
+            font-weight: bold;
+            box-shadow: 0 6px 0 #991b1b;
+            letter-spacing: 1px;
+        }
+
+        /* equals button */
+        .btn-equals {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 6px 0 #065f46;
+        }
+
+        /* special utility */
+        .btn-special {
+            background: linear-gradient(135deg, #4f46e5, #4338ca);
+            box-shadow: 0 6px 0 #312e81;
+        }
+
+        /* hover effect desktop */
+        @media (hover: hover) {
+            .calc-btn:hover {
+                filter: brightness(1.12);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+            }
+            .calc-btn:active {
+                transform: translateY(3px);
+                box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+            }
+        }
+
+        /* responsive */
+        @media (max-width: 500px) {
+            .calculator-container {
+                padding: 20px;
+            }
+            .calc-btn {
+                padding: 14px 0;
+                font-size: 1.4rem;
+                border-radius: 28px;
+            }
+            #display {
+                font-size: 2.4rem;
+            }
+            .buttons-grid {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .calc-btn {
+                padding: 12px 0;
+                font-size: 1.3rem;
+            }
+            .buttons-grid {
+                gap: 10px;
+            }
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.7rem;
+            color: #7c8ba0;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 6px 12px;
+            border-radius: 40px;
+            display: inline-block;
+            width: auto;
+            backdrop-filter: blur(4px);
+        }
+
+        .footer-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-container">
+    <div class="display-section">
+        <input type="text" id="display" readonly value="0">
+        <div class="display-hint" id="hintMessage">✓ ready</div>
+    </div>
+
+    <div class="buttons-grid">
+        <!-- Row 1: C, %, /, * -->
+        <button class="calc-btn btn-clear" id="clearBtn">C</button>
+        <button class="calc-btn btn-special" id="percentBtn">%</button>
+        <button class="calc-btn btn-operator" id="divideBtn">÷</button>
+        <button class="calc-btn btn-operator" id="multiplyBtn">×</button>
+
+        <!-- Row 2: 7, 8, 9, - -->
+        <button class="calc-btn btn-number" id="btn7">7</button>
+        <button class="calc-btn btn-number" id="btn8">8</button>
+        <button class="calc-btn btn-number" id="btn9">9</button>
+        <button class="calc-btn btn-operator" id="subtractBtn">−</button>
+
+        <!-- Row 3: 4, 5, 6, + -->
+        <button class="calc-btn btn-number" id="btn4">4</button>
+        <button class="calc-btn btn-number" id="btn5">5</button>
+        <button class="calc-btn btn-number" id="btn6">6</button>
+        <button class="calc-btn btn-operator" id="addBtn">+</button>
+
+        <!-- Row 4: 1, 2, 3, = -->
+        <button class="calc-btn btn-number" id="btn1">1</button>
+        <button class="calc-btn btn-number" id="btn2">2</button>
+        <button class="calc-btn btn-number" id="btn3">3</button>
+        <button class="calc-btn btn-equals" id="equalBtn">=</button>
+
+        <!-- Row 5: 0, 00, ., Backspace -->
+        <button class="calc-btn btn-number" id="btn0">0</button>
+        <button class="calc-btn btn-number" id="doubleZeroBtn">00</button>
+        <button class="calc-btn btn-number" id="decimalBtn">.</button>
+        <button class="calc-btn btn-special" id="backspaceBtn" style="font-size:1.3rem;">⌫</button>
+    </div>
+    
+</div>
+
+<!-- Enhanced JavaScript with your original functions (showNumber, calculate, clearDisplay) fixed and improved -->
+<script>
+    // Get display element
+    const display = document.getElementById("display");
+    const hintMsg = document.getElementById("hintMessage");
+    
+    // Helper: update hint (optional but adds professionalism)
+    function updateHint() {
+        if (display.value === "" || display.value === "0") {
+            hintMsg.innerText = "✓ ready";
+        } else if (display.value === "Error") {
+            hintMsg.innerText = "⚠️ invalid expression";
+        } else {
+            hintMsg.innerText = `= ${display.value}`;
+        }
+    }
+    
+    // ----- YOUR ORIGINAL FUNCTIONS (FIXED AND ENHANCED) -----
+    
+    // showNumber: appends number or operator to display
+    // FIX: handles initial zero, prevents multiple operators, handles error state
+    function showNumber(value) {
+        // If display shows Error, clear first before typing
+        if (display.value === "Error") {
+            clearDisplay();
+        }
+        
+        let currentVal = display.value;
+        
+        // If current value is "0" and we are adding a number (not decimal or operator)
+        if (currentVal === "0" && !isNaN(value) && value !== '.' && value !== '00') {
+            display.value = value;
+            updateHint();
+            return;
+        }
+        
+        // Prevent adding multiple operators consecutively
+        const lastChar = currentVal.slice(-1);
+        const operators = ['+', '-', '*', '/', '%', '×', '÷', '−'];
+        if (operators.includes(lastChar) && operators.includes(value)) {
+            // replace last operator with new one
+            display.value = currentVal.slice(0, -1) + value;
+            updateHint();
+            return;
+        }
+        
+        // Append value normally
+        display.value += value;
+        updateHint();
+    }
+    
+    // calculate: evaluates the mathematical expression
+    // FIXED: secure eval alternative, handles errors, replaces visual operators
+    function calculate() {
+        let expression = display.value;
+        
+        // If display is empty or just error, ignore
+        if (expression === "" || expression === "Error") {
+            display.value = "Error";
+            updateHint();
+            return;
+        }
+        
+        // Replace visual operators with JavaScript compatible ones
+        let cleanExpr = expression.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+        
+        // Additional safety: avoid empty eval
+        if (cleanExpr.trim() === "") {
+            display.value = "0";
+            updateHint();
+            return;
+        }
+        
+        try {
+            // Using Function instead of eval for slightly better practice but safe in this context
+            // Evaluate mathematical expression
+            let result = Function('"use strict";return (' + cleanExpr + ')')();
+            
+            // Check for infinite or NaN results
+            if (!isFinite(result) || isNaN(result)) {
+                display.value = "Error";
+                hintMsg.innerText = "⚠️ math error";
+                return;
+            }
+            
+            // Format result: remove trailing .0 if integer, limit decimals
+            if (Number.isInteger(result)) {
+                display.value = result.toString();
+            } else {
+                // Round to 10 decimal places to avoid long decimals
+                display.value = parseFloat(result.toFixed(10)).toString();
+            }
+            updateHint();
+        } catch (error) {
+            console.error("Calculation error:", error);
+            display.value = "Error";
+            hintMsg.innerText = "❌ invalid expression";
+        }
+    }
+    
+    // clearDisplay: resets the calculator display
+    function clearDisplay() {
+        display.value = "";
+        hintMsg.innerText = "✓ cleared";
+        // Better to set to 0 for better UX
+        if (display.value === "") {
+            display.value = "0";
+        }
+        updateHint();
+    }
+    
+    // ----- EXTRA HELPER FUNCTIONS FOR BETTER USABILITY -----
+    
+    // Percent function: handle percentage calculations gracefully
+    function applyPercentage() {
+        if (display.value === "Error" || display.value === "") {
+            clearDisplay();
+            return;
+        }
+        
+        let currentExpr = display.value;
+        // if expression has operator, percent is applied to last number: e.g., 50+10% -> 55
+        // but for simplicity & safety, we evaluate then percent of result? Better to compute based on last number.
+        // We'll implement classic behavior: if last operand exists, convert last number to percent
+        
+        let match = currentExpr.match(/([\d\.]+)$/);
+        if (match) {
+            let lastNumber = parseFloat(match[1]);
+            if (!isNaN(lastNumber)) {
+                let percentValue = lastNumber / 100;
+                let newExpr = currentExpr.slice(0, -match[1].length) + percentValue;
+                display.value = newExpr;
+                updateHint();
+                return;
+            }
+        }
+        // Fallback: treat full expression percent
+        try {
+            let clean = currentExpr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+            let result = Function('"use strict";return (' + clean + ')')();
+            if (!isNaN(result) && isFinite(result)) {
+                let percentResult = result / 100;
+                display.value = percentResult.toString();
+                updateHint();
+            } else {
+                display.value = "Error";
+            }
+        } catch {
+            display.value = "Error";
+        }
+    }
+    
+    // Backspace function: remove last character
+    function backspace() {
+        if (display.value === "Error") {
+            clearDisplay();
+            return;
+        }
+        let current = display.value;
+        if (current.length > 1) {
+            display.value = current.slice(0, -1);
+        } else if (current.length === 1 && current !== "0") {
+            display.value = "0";
+        } else if (current === "0") {
+            display.value = "0";
+        } else {
+            display.value = "0";
+        }
+        updateHint();
+    }
+    
+    // Double zero insertion
+    function insertDoubleZero() {
+        if (display.value === "Error") clearDisplay();
+        let val = display.value;
+        if (val === "0") {
+            display.value = "0";
+        } else {
+            display.value += "00";
+        }
+        updateHint();
+    }
+    
+    // Decimal point handling: avoid multiple decimals in current number
+    function insertDecimal() {
+        if (display.value === "Error") {
+            clearDisplay();
+        }
+        let current = display.value;
+        // split by operators to get last number
+        let parts = current.split(/[\+\-\*\/\%×÷−]/);
+        let lastNum = parts[parts.length - 1];
+        if (!lastNum.includes('.')) {
+            if (lastNum === "" || lastNum === undefined) {
+                display.value += "0.";
+            } else {
+                display.value += ".";
+            }
+        }
+        updateHint();
+    }
+    
+    // ----- BIND BUTTONS & INITIALIZE -----
+    function bindEvents() {
+        // Number buttons
+        document.getElementById('btn0')?.addEventListener('click', () => showNumber('0'));
+        document.getElementById('btn1')?.addEventListener('click', () => showNumber('1'));
+        document.getElementById('btn2')?.addEventListener('click', () => showNumber('2'));
+        document.getElementById('btn3')?.addEventListener('click', () => showNumber('3'));
+        document.getElementById('btn4')?.addEventListener('click', () => showNumber('4'));
+        document.getElementById('btn5')?.addEventListener('click', () => showNumber('5'));
+        document.getElementById('btn6')?.addEventListener('click', () => showNumber('6'));
+        document.getElementById('btn7')?.addEventListener('click', () => showNumber('7'));
+        document.getElementById('btn8')?.addEventListener('click', () => showNumber('8'));
+        document.getElementById('btn9')?.addEventListener('click', () => showNumber('9'));
+        
+        // Operators (ensuring original showNumber works with symbols)
+        document.getElementById('addBtn')?.addEventListener('click', () => showNumber('+'));
+        document.getElementById('subtractBtn')?.addEventListener('click', () => showNumber('-'));
+        document.getElementById('multiplyBtn')?.addEventListener('click', () => showNumber('×'));
+        document.getElementById('divideBtn')?.addEventListener('click', () => showNumber('÷'));
+        
+        // Equals, Clear, Percent, Backspace, Decimal, DoubleZero
+        document.getElementById('equalBtn')?.addEventListener('click', () => calculate());
+        document.getElementById('clearBtn')?.addEventListener('click', () => clearDisplay());
+        document.getElementById('percentBtn')?.addEventListener('click', () => applyPercentage());
+        document.getElementById('backspaceBtn')?.addEventListener('click', () => backspace());
+        document.getElementById('decimalBtn')?.addEventListener('click', () => insertDecimal());
+        document.getElementById('doubleZeroBtn')?.addEventListener('click', () => insertDoubleZero());
+    }
+    
+    // Keyboard support for even better UX (connects to same functions)
+    function setupKeyboard() {
+        window.addEventListener('keydown', (e) => {
+            const key = e.key;
+            // numbers
+            if (/^[0-9]$/.test(key)) {
+                showNumber(key);
+                e.preventDefault();
+            }
+            else if (key === '.') {
+                insertDecimal();
+                e.preventDefault();
+            }
+            else if (key === '+' || key === '-') {
+                showNumber(key);
+                e.preventDefault();
+            }
+            else if (key === '*') {
+                showNumber('×');
+                e.preventDefault();
+            }
+            else if (key === '/') {
+                showNumber('÷');
+                e.preventDefault();
+            }
+            else if (key === '%') {
+                applyPercentage();
+                e.preventDefault();
+            }
+            else if (key === 'Enter' || key === '=') {
+                calculate();
+                e.preventDefault();
+            }
+            else if (key === 'Backspace') {
+                backspace();
+                e.preventDefault();
+            }
+            else if (key === 'Escape' || key === 'c' || key === 'C') {
+                clearDisplay();
+                e.preventDefault();
+            }
+        });
+    }
+    
+    // Initialize display and console log to show connection
+    console.log("JavaScript is Connected - Calculator Enhanced");
+    clearDisplay(); // Set default 0
+    bindEvents();
+    setupKeyboard();
+    updateHint();
+</script>
+</body>
+</html>
